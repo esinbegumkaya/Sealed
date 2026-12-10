@@ -51,7 +51,7 @@ class Client:
         self.on_event: Callable[[Event], Awaitable[None] | None] | None = None
         self._ids = itertools.count(1)
         self._http: aiohttp.ClientSession | None = None
-        self._ws: aiohttp.ClientWebSocketResponse | None = None
+        self._ws: aiohttp.ClientWebSocketResponse[bool] | None = None
         self._reader: asyncio.Task[None] | None = None
         self.ready = asyncio.Event()
 
