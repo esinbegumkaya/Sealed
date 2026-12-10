@@ -10,7 +10,7 @@
     "serve": "node tests/support/serve.js"
   },
   "devDependencies": {
-    "axe-core": "4.10.2",
+    "axe-core": "4.14.1",
     "playwright": "1.49.1"
   }
 }
