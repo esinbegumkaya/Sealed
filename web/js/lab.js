@@ -400,7 +400,7 @@ function renderTable() {
 function renderAll() {
   applyStatic();
   $('#langBtn').textContent = getLanguage() === 'tr' ? 'EN' : 'TR';
-  $('#langBtn').setAttribute('aria-label', getLanguage() === 'tr' ? 'Switch to English' : 'Türkçeye geç');
+  $('#langBtn').setAttribute('aria-label', getLanguage() === 'tr' ? 'EN, switch to English' : 'TR, Türkçeye geç');
   renderModes(); renderSteps(); renderFeed(); renderKeys(); renderTable(); renderNaive();
   for (const p of [lab.alice, lab.bob]) { delete $(`#${p.name}`).dataset.built; render(p); }
   const ex = $('#explain p');
