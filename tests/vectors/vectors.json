@@ -1,0 +1,83 @@
+{
+  "protocol": "Sealed/1",
+  "alice": {
+    "seed": "_Oj-6s7-RFNcHluc0a6IiKAquGtnkOrgcGX35Ae-uNU",
+    "public": "jYz24oisiAzNw-2VujVT-8B0HwGYmw1XAeUlfkSYiVw",
+    "fingerprint": "2A4F1965E74348CC"
+  },
+  "bob": {
+    "seed": "CB5qWBYjsS1yV5W7AT52_hoLOansDzKuzNgtb5lcvzg",
+    "public": "c4VomxsmorzksBd9YgX8y21xZTj-zjIN23dhK7SysXU",
+    "fingerprint": "09E26862B114A1A0"
+  },
+  "auth": {
+    "user": "alice",
+    "nonce": "2D-UwxJJI_h_on4Hf1NHOt1kahzK_PAFenvBlKKTeyk",
+    "sig": "4nJzIiHNp5w3Ds7H2VqGGtKtBeDHHZ6CeUqs9iUSFiBj3vRPwBy5IMrf-G76cadH0DZu6CrG6BVz6Q_BsRl3DA"
+  },
+  "alice_ephemeral": {
+    "seed": "h8uevKlvXRlpxDBSYwxzW3v83APCLEAjSFOoM_voPL8",
+    "public": "G70JQHpeDTxiLPfsREsPzSIEc2BKCCDiKcAZWpqSJDs"
+  },
+  "bob_ephemeral": {
+    "seed": "v-xbCykQprRfv5EoRYA7zsDbjk4TgJ7zemM6qwJ257c",
+    "public": "9OjBlBHd7uA6K0K0vf-ZbN7gOA-68dfwAqX1JAQWx3g"
+  },
+  "hs1": {
+    "kind": "hs1",
+    "eph": "G70JQHpeDTxiLPfsREsPzSIEc2BKCCDiKcAZWpqSJDs",
+    "sig": "VFySYVABTBIfWjeH3O-f4ivSUXAUCOLKbmt4KmdUFvg2IxeqvKv-xvCg9gcsnzGAODj2pFZbh6Q2I0ZjWLA8Dg"
+  },
+  "hs2": {
+    "kind": "hs2",
+    "eph": "9OjBlBHd7uA6K0K0vf-ZbN7gOA-68dfwAqX1JAQWx3g",
+    "sig": "NMj64tIOrty-sXiUKVrtXZqslY0SnKir5ZYXDk8M1dvzGM6whrzOrfnZ5KMHxD4JXrThE_-7S3qZm_Z_qCCECw"
+  },
+  "shared": "T7ao9cwDLzZp_v2XPC_SwutGnwAQyckOMWTh4g3j1HY",
+  "transcript": "MFBc1QpEknjhOMai4vIEjphCLYOfH2xvqo6c9wZewTU",
+  "session_id": "MFBc1QpEknjhOMai",
+  "chain_i2r": "di67DkR61wMUU1HkkdhgKHuWLl7rf2rvYS_5yVK5l9U",
+  "chain_r2i": "SidRXjkRXxEhKle_hM4r1bEl2F8hW9pFluRTwwUFf_I",
+  "messages": [
+    {
+      "from": "alice",
+      "text": "Merhaba Bob! 🔐",
+      "chain_key": "di67DkR61wMUU1HkkdhgKHuWLl7rf2rvYS_5yVK5l9U",
+      "message_key": "AMgjrCSMPzyoHHpZ0epbdkhJwVDBdRjD8nRcBnwTqdk",
+      "envelope": {
+        "kind": "msg",
+        "sid": "MFBc1QpEknjhOMai",
+        "n": 0,
+        "iv": "FPUyA_D39MrwhGC_",
+        "ct": "Rtn3WImODDgXUK9roNYPFhzhoDb_sBJCuHcraRcXss6O"
+      }
+    },
+    {
+      "from": "alice",
+      "text": "İkinci mesaj: anahtar her mesajda değişir.",
+      "chain_key": "r7tfu9htfyc4du1pKFsm4oKSUvdWOuLeIQM04aTbG_s",
+      "message_key": "D87ugdXBOuBZQ2c8XQvUosrqc45HiGwCLfQVZyPlCic",
+      "envelope": {
+        "kind": "msg",
+        "sid": "MFBc1QpEknjhOMai",
+        "n": 1,
+        "iv": "6u1LmeZfiN_47qf2",
+        "ct": "1kQJcG-jCPkVQeWI2v3e9wZsEDO6otIq1svCA1vjBLMTN2YtkcxezeGXhqZbnMXfG2LBIEurD3F_cXPIbA"
+      }
+    },
+    {
+      "from": "bob",
+      "text": "Got both. Safety numbers match?",
+      "chain_key": "SidRXjkRXxEhKle_hM4r1bEl2F8hW9pFluRTwwUFf_I",
+      "message_key": "XWV0gPOxQJPaqx8a8CPgQ9LxSWzI0AV76vMZkK3bnd8",
+      "envelope": {
+        "kind": "msg",
+        "sid": "MFBc1QpEknjhOMai",
+        "n": 0,
+        "iv": "4x3bCaQJaj2SxXLN",
+        "ct": "hbgLAyRzgQM80NKsSmTRP0sSheH6Pm0PMIpAkOyUjYk80CoSsAZp7lfU35nYoQY"
+      }
+    }
+  ],
+  "safety_number": "26415 57456 39210 84773 21147 97196 66374 92271 94494 97644 33760 12103"
+}

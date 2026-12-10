@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sealed Security Lab</title>
+  <meta name="description" content="Attack an end-to-end encrypted chat from the relay's seat: eavesdrop, tamper, replay and man-in-the-middle, and watch X25519, Ed25519, HKDF and AES-GCM catch each one.">
+  <meta name="theme-color" content="#0a0f15">
+  <meta property="og:title" content="Sealed Security Lab">
+  <meta property="og:description" content="End-to-end encryption, seen by the attacker.">
+  <meta property="og:image" content="https://esinbegumkaya.com/Sealed/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/lab.js"></script>
+</head>
+<body class="lab">
+  <a class="skip" href="#lab">Skip to the lab</a>
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Sealed">
+      <img src="assets/logo.svg" alt="" width="32" height="32">
+      <span><b>Sealed</b><small data-t="tagline">Security Lab</small></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#lab" data-t="navLab">Lab</a>
+      <a href="#crack" data-t="navCrack">Case study</a>
+      <a href="#protocol" data-t="navProtocol">Protocol</a>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="chip-btn" id="langBtn">TR</button>
+      <a class="chip-btn icon" href="https://github.com/esinbegumkaya/Sealed" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1 data-t="heroTitle">End-to-end encryption, seen by the attacker</h1>
+      <p data-t="heroText"></p>
+      <ul class="prims" aria-label="Primitives">
+        <li><b>Ed25519</b><span>identity</span></li><li><b>X25519</b><span>key agreement</span></li><li><b>HKDF-SHA256</b><span>derivation</span></li><li><b>HMAC ratchet</b><span>per-message keys</span></li><li><b>AES-256-GCM</b><span>encryption</span></li>
+      </ul>
+    </section>
+
+    <section class="lab-grid" id="lab" aria-label="Lab">
+      <article class="phone alice" id="alice" aria-label="Alice"></article>
+
+      <section class="net" aria-labelledby="netTitle">
+        <div class="net-head">
+          <h2 id="netTitle"><span data-t="network">Network</span> <small data-t="relaySees">What the relay sees</small></h2>
+        </div>
+        <div class="wire" id="wire" aria-hidden="true">
+          <div class="node n-alice"><i></i><b>Alice</b></div>
+          <div class="node n-relay"><i></i><b>Relay</b></div>
+          <div class="node n-bob"><i></i><b>Bob</b></div>
+          <span class="line l1"></span><span class="line l2"></span>
+          <div class="packets" id="packetLayer"></div>
+        </div>
+        <div class="attack" role="group" aria-labelledby="attackTitle">
+          <h3 id="attackTitle" data-t="attacker">You are the relay</h3>
+          <div class="modes" id="modes"></div>
+          <p class="mode-help" id="modeHelp"></p>
+          <div class="attack-actions">
+            <button type="button" class="btn warn" id="replayBtn" disabled data-t="replay">Replay last message</button>
+            <button type="button" class="btn" id="rekeyBtn" data-t="rekey">New session</button>
+            <button type="button" class="btn ghost" id="resetBtn" data-t="reset">Reset</button>
+          </div>
+        </div>
+        <div class="explain" id="explain" aria-live="polite"><h3 data-t="whatHappened">What happened</h3><p></p></div>
+        <div class="feed-wrap">
+          <h3 data-t="packets">Packets</h3>
+          <ol class="feed" id="feed"></ol>
+        </div>
+        <div class="ratchet">
+          <h3 data-t="ratchet">Key ratchet</h3>
+          <p class="muted small" data-t="ratchetHelp"></p>
+          <div class="chains"><div class="chain" id="chainAB"></div><div class="chain" id="chainBA"></div></div>
+        </div>
+      </section>
+
+      <article class="phone bob" id="bob" aria-label="Bob"></article>
+    </section>
+
+    <section class="steps-sec" aria-label="Handshake">
+      <ol class="steps" id="steps"></ol>
+    </section>
+
+    <section class="crack" id="crack" aria-labelledby="crackTitle">
+      <div class="crack-copy">
+        <span class="eyebrow" data-t="caseEyebrow">Case study</span>
+        <h2 id="crackTitle" data-t="crackTitle">Break a homemade key exchange</h2>
+        <p data-t="crackText"></p>
+        <ul class="facts" id="facts"></ul>
+      </div>
+      <div class="crack-box">
+        <h3 data-t="wire">On the wire</h3>
+        <dl class="capture" id="capture"></dl>
+        <div class="keys" id="keyGrid" aria-label="Key space"></div>
+        <div class="crack-actions">
+          <button type="button" class="btn primary" id="crackBtn" data-t="crackBtn">Crack it</button>
+          <button type="button" class="btn ghost" id="captureBtn" data-t="crackAgain">Capture a new conversation</button>
+        </div>
+        <output class="crack-out" id="crackOut" aria-live="polite"></output>
+      </div>
+    </section>
+
+    <section class="proto" id="protocol" aria-labelledby="protoTitle">
+      <h2 id="protoTitle" data-t="protoTitle">Why it holds</h2>
+      <p data-t="protoText"></p>
+      <div class="table-wrap"><table id="compare"></table></div>
+    </section>
+  </main>
+
+  <footer class="foot"><span data-t="footer"></span> · <a href="https://github.com/esinbegumkaya/Sealed">github.com/esinbegumkaya/Sealed</a></footer>
+
+  <dialog class="modal" id="modal">
+    <form method="dialog">
+      <h2 data-t="modalTitle">Compare safety numbers</h2>
+      <p class="muted" data-t="modalText"></p>
+      <div class="sn-grid" id="snGrid"></div>
+      <p class="sn-verdict" id="snVerdict"></p>
+      <button class="btn primary" value="close" data-t="close">Close</button>
+    </form>
+  </dialog>
+</body>
+</html>

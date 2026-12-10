@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    name: Python ${{ matrix.python }} · lint, types, security, tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Ruff (lint + format)
+        run: ruff check . && ruff format --check .
+      - name: mypy --strict
+        run: mypy
+      - name: Bandit
+        run: bandit -q -c pyproject.toml -r sealed
+      - name: Dependency audit
+        run: pip-audit -r requirements.txt
+      - name: Test vectors are current
+        run: python tests/vectors/generate.py && git diff --exit-code tests/vectors/vectors.json
+      - name: pytest (unit, attacks, fuzzing, relay integration)
+        run: pytest --cov --cov-report=term-missing
+
+  web:
+    name: Browser client · vectors, lab and Python interop
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - working-directory: .
+        run: pip install -r requirements.txt
+      - run: npm ci
+      - name: WebCrypto implementation matches the Python test vectors
+        run: npm test
+      - run: npx playwright install --with-deps chromium
+      - name: Lab, web client and Python ↔ browser interop
+        run: npm run test:e2e
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t sealed .
+      - name: Relay starts and answers
+        run: |
+          docker run -d --name relay -p 6001:6001 sealed
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:6001/healthz && exit 0; sleep 1; done
+          docker logs relay; exit 1

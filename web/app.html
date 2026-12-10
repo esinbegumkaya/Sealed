@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sealed</title>
+  <meta name="description" content="End-to-end encrypted chat client for a Sealed relay.">
+  <meta name="theme-color" content="#0a0f15">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body class="app">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Sealed">
+      <img src="assets/logo.svg" alt="" width="32" height="32">
+      <span><b>Sealed</b><small id="tagline">end-to-end encrypted</small></span>
+    </a>
+    <nav class="nav" aria-label="Links"><a href="lab" id="labLink">Security Lab</a></nav>
+    <div class="top-actions">
+      <button type="button" class="chip-btn" id="langBtn">TR</button>
+    </div>
+  </header>
+
+  <main id="login" class="login">
+    <form class="login-card" id="loginForm">
+      <img src="assets/logo.svg" alt="" width="48" height="48">
+      <h1 id="loginTitle">Sign in</h1>
+      <p id="loginText"></p>
+      <label><span id="userLabel">Username</span><input id="userInput" name="user" autocomplete="username" pattern="[a-z0-9_]{3,20}" required maxlength="20" spellcheck="false"></label>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="btn primary" id="loginBtn">Sign in</button>
+    </form>
+  </main>
+
+  <main id="shell" class="app-shell" hidden>
+    <aside class="side">
+      <div class="me"><b id="meName"></b><small class="fp mono" id="meFp"></small><span class="conn" id="conn"><i></i><span></span></span></div>
+      <ul class="contacts" id="contacts" aria-label="Contacts"></ul>
+    </aside>
+    <section class="chat" id="chat" aria-live="polite"></section>
+  </main>
+
+  <dialog class="modal" id="modal">
+    <form method="dialog">
+      <h2 id="snTitle">Safety number</h2>
+      <p class="muted" id="snText"></p>
+      <div class="sn-grid" id="snGrid"></div>
+      <label class="verify-toggle"><input type="checkbox" id="verifyBox"> <span id="verifyLabel">Mark as verified</span></label>
+      <button class="btn primary" value="close" id="snClose">Close</button>
+    </form>
+  </dialog>
+</body>
+</html>

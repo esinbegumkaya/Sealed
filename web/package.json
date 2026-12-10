@@ -1,0 +1,16 @@
+{
+  "name": "sealed-web",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Sealed browser client and Security Lab (static, no build step)",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.js",
+    "serve": "node tests/support/serve.js"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.2",
+    "playwright": "1.49.1"
+  }
+}
